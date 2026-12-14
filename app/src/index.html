@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P2D 电池仿真实验室</title>
+<link rel="icon" href="./assets/mark.svg"><link rel="stylesheet" href="./style.css">
+<link rel="preload" as="image" href="./assets/cell.webp">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header><div class="headwrap">
+<a class="brand" href="#lab"><img src="./assets/mark.svg" alt="" width="36" height="36"><span>P2D 电池仿真实验室</span></a>
+<nav aria-label="主导航">
+<a href="#lab" class="active"><i data-i="grid"></i>仿真工作台</a>
+<a href="#modules"><i data-i="layers"></i>专题实验</a>
+<a href="#compare"><i data-i="compare" data-s="19"></i>实验对比<span id="count" hidden></span></a>
+<a href="#theory"><i data-i="book" data-s="19"></i>模型原理</a>
+</nav>
+<div class="actions"><button id="guide" aria-label="使用指南"><i data-i="help" data-s="19"></i><span>使用指南</span></button><span class="divider"></span>
+<div class="drop"><button id="export" class="outline" aria-expanded="false"><i data-i="download" data-s="17"></i>导出<span>数据</span><i data-i="down" data-s="15"></i></button>
+<div id="exports" class="menu" hidden>
+<button data-file="time"><i data-i="chart"></i>时间序列 CSV</button>
+<button data-file="space"><i data-i="layers"></i>当前空间分布 CSV</button>
+<button data-file="all"><i data-i="file"></i>完整仿真 JSON</button>
+<button data-file="picture"><i data-i="download"></i>当前曲线 SVG</button>
+<a id="windows" hidden href="./windows.zip" download><i data-i="download"></i>Windows 离线版</a><a href="./project.zip" download><i data-i="code"></i>下载项目源码</a></div></div></div>
+</div></header>
+<main>
+<section id="lab">
+<form id="params" class="card">
+<div class="cardtitle"><h2><i data-i="tune" data-s="21"></i>仿真参数</h2><button type="button" id="reset"><i data-i="reset" data-s="16"></i>重置</button></div>
+<div class="controls">
+<div class="field">
+<label for="cell">电池体系</label>
+<div class="select"><select id="cell"><option value="Chen2020">NMC811 / 石墨</option><option value="Prada2013">LFP / 石墨</option></select><i data-i="down" data-s="16"></i></div>
+</div>
+<div class="field">
+<span>工况模式</span>
+<div class="segment" id="modes"><button type="button" data-mode="discharge" class="active"><i data-i="discharge"></i>恒流放电</button><button type="button" data-mode="charge"><i data-i="charge"></i>恒流充电</button></div>
+</div>
+<div id="sliders"></div>
+<div class="line"><label for="cutoff">截止电压<button type="button" class="hint" data-hint="cutoff" aria-label="截止电压说明"><i data-i="info" data-s="14"></i></button></label><span class="numeric"><input required type="number" step=".01" id="cutoff" aria-label="截止电压"><b>V</b></span></div>
+</div>
+<div class="formend">
+<button id="advanced" type="button"><i data-i="settings" data-s="17"></i>高级参数<span id="modified" hidden></span><i data-i="right" data-s="16"></i></button>
+<button id="run" type="submit" class="primary"><i data-i="play" data-s="19"></i>运行仿真</button>
+</div>
+</form>
+<div class="results">
+<section id="structure" class="card">
+<div class="cardtitle">
+<h2><i data-i="box" data-s="21"></i>电芯内部结构<span class="badge" id="phase"></span></h2>
+<button id="explore" class="outline">3D 探索</button><div class="legend"><span><b class="ion"></b>锂离子 Li⁺</span><span><b class="electron"></b>电子 e⁻</span></div>
+<button class="icon expand" aria-label="放大电芯结构"><i data-i="expand"></i></button>
+</div>
+<div class="display">
+<div class="illustration" id="scene"></div>
+<aside class="meters">
+<div class="meter"><div class="symbol"><i data-i="voltage" data-s="21"></i></div><div><label>端电压</label><strong id="voltage">—</strong> <b>V</b></div></div>
+<div class="meter"><div class="symbol"><i data-i="battery" data-s="21"></i></div><div><label>荷电状态 SOC</label><strong id="socValue">—</strong> <b>%</b></div></div>
+<div class="meter"><div class="symbol"><i data-i="capacity" data-s="21"></i></div><div><label id="capacityName">放电容量</label><strong id="capacity">—</strong> <b>Ah</b></div></div>
+</aside></div>
+<div class="transport">
+<button id="play" aria-label="播放"><i data-i="play" data-s="18"></i></button>
+<output id="clock">— s</output>
+<input type="range" value="0" min="0" max="360" step="1" id="timeline" aria-label="仿真时间">
+<div class="speed"><select id="speed" aria-label="播放速度"><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option><option value="5">5×</option><option value="10">10×</option></select><i data-i="down" data-s="14"></i></div>
+<button class="icon" id="back" title="回到起点" aria-label="回到起点"><i data-i="reset" data-s="19"></i></button>
+</div>
+</section>
+<section class="card" id="chartCard">
+<div class="charthead"><div class="tabs" id="charts" role="tablist" aria-label="结果变量"></div>
+<button class="outline" id="add"><i data-i="plus" data-s="16"></i>加入对比</button>
+<button class="icon expand" aria-label="放大曲线"><i data-i="expand"></i></button></div>
+<div id="graph" class="plot"></div>
+</section></div>
+</section>
+<section id="modules" hidden></section>
+<section id="compare" hidden></section>
+<section id="theory" hidden></section>
+<footer><span id="model"></span><span id="summary"></span></footer>
+</main>
+<dialog id="viewer"></dialog>
+<dialog id="modal"><div class="cardtitle"><h2 id="modalTitle"></h2><button class="icon" id="close" aria-label="关闭"><i data-i="close" data-s="21"></i></button></div><div id="modalContent"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>请启用 JavaScript 以运行实验室。</noscript>
+</body></html>

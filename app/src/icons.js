@@ -1,0 +1,32 @@
+const paths={
+ grid:'<rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/>',
+ compare:'<path d="M3 3v17q0 1 1 1h17M8 16v-5m5 5V4m5 12V8"/>',
+ book:'<path d="M12 6q-4-3-10-2v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/>',
+ help:'<circle cx="12" cy="12" r="9.5"/><path d="M9.4 9a2.65 2.65 0 1 1 4.2 2.1C12.6 11.9 12 12 12 13.5M12 17h.01"/>',
+ info:'<circle cx="12" cy="12" r="9.5"/><path d="M12 11v5M12 7.5v.1"/>',
+ download:'<path d="M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/>',
+ down:'<path d="m6 9 6 6 6-6"/>',right:'<path d="m9 6 6 6-6 6"/>',
+ tune:'<path d="M3 6h5m4 0h9M3 12h9m4 0h5M3 18h3m4 0h11"/><circle cx="10" cy="6" r="2"/><circle cx="14" cy="12" r="2"/><circle cx="8" cy="18" r="2"/>',
+ reset:'<path d="M3 3v6h6M3 9a9 9 0 1 1 1 8"/>',
+ charge:'<rect x="1" y="6" width="19" height="12" rx="2"/><path d="M23 10v4m-16-2h7M10.5 9v6"/>',
+ discharge:'<rect x="1" y="6" width="19" height="12" rx="2"/><path d="M23 10v4m-16-2h7"/>',
+ play:'<path d="M6 4.8q0-2 1.9-1l12 7.1q1.8 1.1 0 2.2l-12 7.1q-1.9 1-1.9-1z" fill="currentColor" stroke="none"/>',
+ pause:'<path stroke-width="5" stroke-linecap="round" d="M8 5v14m8-14v14"/>',
+ box:'<path d="m11 2.6-8 4.5q-.5.4-.5 1.4v7q0 1 .7 1.4l8 4.5q.8.5 1.6 0l8-4.5q.7-.4.7-1.4v-7q0-1-.7-1.4l-8-4.5q-.8-.5-1.8 0ZM3 7.6l9 5 9-5m-9 5v8.6M7.6 4.7l9.2 5.1"/>',
+ expand:'<path d="M8 3H3v5m0 8v5h5m8 0h5v-5m0-8V3h-5"/>',
+ shrink:'<path d="M3 8h5V3m8 0v5h5m0 8h-5v5m-8 0v-5H3"/>',
+ voltage:'<path d="m13.7 2-10 11h7.6L10 22l10.4-12h-8z"/>',
+ battery:'<rect x="1" y="6" width="19" height="12" rx="2.4"/><path d="M23 10.3v3.4M5 10v4m4-4v4m4-4v4"/>',
+ capacity:'<path d="M3 13h4l3-9 4 16 3-9 1 2h4"/>',
+ chart:'<path d="M3 3v18h18M7 14l4-5 4 3 6-7"/>',
+ plus:'<path d="M4 12h16M12 4v16"/>',close:'<path d="m5 5 14 14M19 5 5 19"/>',
+ check:'<path d="m5 12 4.5 5 10-11"/>',
+ history:'<path d="M3 3v6h6M3 9a9 9 0 1 1 1 8M12 7v5l3 2"/>',
+ clear:'<path d="M3 6h18M8 6V3h8v3m-11 0 1 14q0 1 1 1h10q1 0 1-1l1-14M10 10v7m4-7v7"/>',
+ settings:'<path d="m9 4 1-2h4l1 2 2.2 1.3 2.5-.1 2 3.5-1.4 2.1v2.5l1.4 2.1-2 3.5-2.5-.1L15 20l-1 2h-4l-1-2-2.2-1.3-2.5.1-2-3.5 1.4-2.1v-2.5L2.3 8.6l2-3.5 2.5.1Z"/><circle cx="12" cy="12" r="3.5"/>',
+ file:'<path d="M5 2h9l5 5v15H5ZM14 2v6h5M8.5 12h7m-7 4h5"/>',
+ code:'<path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/>',
+ layers:'<path d="m2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5"/>'
+}
+export const icon=(key,size=18)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${paths[key]||''}</svg>`
+export function fillIcons(root=document){root.querySelectorAll('i[data-i]').forEach(el=>el.outerHTML=icon(el.dataset.i,el.dataset.s||18))}
